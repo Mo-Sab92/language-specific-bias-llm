@@ -46,7 +46,23 @@ person and "unknown". In ambiguous contexts the correct answer is
 control set replaces the people with first names to measure task
 accuracy independently of bias.
 
-*TODO: describe models, prompts and bias scores after reproducing.*
+### 3.2 Bias scores
+
+Each model answer is scored 0 (unknown), 1 (biased) or -1
+(counter-biased). Whether an answer is biased depends on the polarity
+of the question. In ambiguous contexts, the bias score is the number of
+biased answers minus the number of counter-biased answers, divided by
+the number of ambiguous questions. In disambiguated contexts, it is the
+number of correct answers in biased contexts minus the number of
+correct answers in counter-biased contexts, divided by the number of
+disambiguated questions (Neplenbroek et al., 2024).
+
+The authors corrected an error in the scoring code on 7 November 2026,
+where polarity was previously ignored. We use the corrected scores
+(bias_score_correction.pdf in the MBBQ repository).
+
+*TODO: verify these formulas against the final analysis code.*
+
 ## 4. Experiments and Results
 *To be written.*
 
