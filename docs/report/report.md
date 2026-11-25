@@ -13,9 +13,10 @@ Large language models (LLMs) are used by speakers of many languages, but
 bias evaluation and mitigation have mostly been developed for English.
 Neplenbroek et al. (2024) introduce MBBQ, a translated and hand-checked
 subset of the BBQ benchmark in Dutch, Spanish and Turkish, with a control
-set that separates task accuracy from bias. They find that models show
-significantly different bias across prompting languages, even when
-cultural differences and accuracy are controlled.
+set that separates task accuracy from bias.
+In the corrected results, bias scores differ significantly across
+prompting languages for four of the five models tested, while the
+language with the highest bias varies by model.
 
 Work on mitigation shows limits. Neplenbroek et al. (2025) find that
 debiasing in English transfers partially to other languages, that
