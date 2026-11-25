@@ -1,7 +1,8 @@
 # Language-Specific Bias in Generative LLMs
 
-Master's thesis project: evaluating and mitigating language-specific
-social bias in generative large language models (LLMs).
+Practical work project (the basis for a later master's thesis):
+evaluating and mitigating language-specific social bias in generative
+large language models (LLMs).
 
 ## Research Idea
 
