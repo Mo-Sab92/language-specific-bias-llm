@@ -1,5 +1,5 @@
 # Language-Specific Bias in Generative LLMs
-Master's thesis report (draft, built step by step)
+Practical work report (draft, built step by step)
 
 ## 1. Introduction
 *To be written once the experiments are done.*
