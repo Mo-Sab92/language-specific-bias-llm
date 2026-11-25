@@ -25,7 +25,7 @@ methods reduce bias consistently across languages.
 | `src/` | Source code |
 | `experiments/` | Experiment scripts and notebooks |
 | `results/` | Tables and figures |
-| `docs/report/` | Thesis report, written step by step |
+| `docs/report/` | Practical work report, written step by step |
 
 ## Status
 

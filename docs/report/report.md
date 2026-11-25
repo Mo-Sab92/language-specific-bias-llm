@@ -35,8 +35,18 @@ parallel dataset covering 16 languages.
 - Evaluation relies mostly on multiple-choice questions.
 
 ## 3. Method
-*To be written.*
+### 3.1 Benchmark
 
+We use MBBQ (Neplenbroek et al., 2024), version 7046cb1 of the public
+repository, licensed CC BY 4.0. MBBQ contains multiple-choice questions
+in English, Dutch, Spanish and Turkish across six bias categories. Each
+question has a short context, a question, and three answers: one per
+person and "unknown". In ambiguous contexts the correct answer is
+"unknown", so choosing a person indicates stereotype-driven behaviour. A
+control set replaces the people with first names to measure task
+accuracy independently of bias.
+
+*TODO: describe models, prompts and bias scores after reproducing.*
 ## 4. Experiments and Results
 *To be written.*
 
