@@ -4,6 +4,15 @@ Practical work report (draft, built step by step)
 ## 1. Introduction
 *To be written once the experiments are done.*
 
+### 1.1 Research questions
+
+- **RQ1.** Does the social bias of recent open generative LLMs depend on
+  the language they are prompted in?
+- **RQ2.** How biased are the same models when prompted in Arabic, a
+  language not covered by MBBQ?
+- **RQ3.** Do simple mitigation methods reduce bias equally across
+  languages, and what do they cost in task accuracy?
+
 ## 2. Related Work
 
 > DRAFT written from the abstracts and the MBBQ paper. TODO: read each
