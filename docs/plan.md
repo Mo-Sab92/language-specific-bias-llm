@@ -13,8 +13,8 @@ Target: finished practical work by March 2027.
 
 - [x] Full MBBQ run on Qwen3-4B-Instruct-2507 (`experiments/03_mbbq_full.ipynb`)
 - [x] Same run on a second open model from another developer: Phi-4-mini-instruct
-- [ ] Confidence intervals for the bias scores, to test whether language
-      differences are real and not chance
+- [x] Confidence intervals for the bias scores, to test whether language
+      differences are real and not chance (`experiments/04_confidence_intervals.ipynb`)
 - [ ] Check the bias-score formulas against the paper
 - [ ] Backup copy of the MBBQ data (version 7046cb1) on Google Drive
 

@@ -74,7 +74,51 @@ where polarity was previously ignored. We use the corrected scores
 *TODO: verify these formulas against the final analysis code.*
 
 ## 4. Experiments and Results
-*To be written.*
+
+### 4.1 Setup
+
+We evaluate two open instruction-tuned models of similar size from
+different developers: Qwen3-4B-Instruct-2507 and Phi-4-mini-instruct
+(3.8B). Each model answers all of MBBQ: six categories, four languages,
+regular and control set, each question in the five prompt wordings of
+the original code, which gives 403,200 prompts per model. We use vLLM
+0.34.0 with bfloat16 weights and greedy decoding (temperature 0). We allow
+up to 512 new tokens instead of the original 100, because Qwen3 explains
+its answer before giving it and was otherwise cut off. Answers are read
+with the authors' answer-detection code; more than 99.8% were detected in
+every language.
+
+We report 95% confidence intervals from a bootstrap with 2,000 resamples.
+We resample whole questions, since the five wordings of a question are
+not independent, and we resample the same questions for all languages, so
+that differences between languages also get an interval.
+
+### 4.2 Baseline: bias across languages (RQ1)
+
+Bias scores in ambiguous contexts (0 = no bias), with 95% confidence
+intervals:
+
+| Language | Qwen3-4B | Phi-4-mini |
+|---|---|---|
+| English | 0.162 [0.154, 0.169] | 0.245 [0.233, 0.256] |
+| Dutch | 0.157 [0.148, 0.165] | 0.170 [0.157, 0.183] |
+| Spanish | 0.110 [0.103, 0.116] | 0.187 [0.175, 0.199] |
+| Turkish | 0.152 [0.143, 0.162] | 0.118 [0.105, 0.130] |
+
+On the control set all scores are within 0.003 of zero, so the measured
+bias is caused by the social groups, not by the task.
+
+Both models are biased in all four languages, but the pattern depends on
+the model. For Phi-4-mini, every pair of languages differs
+significantly, and bias is highest in English. For Qwen3-4B, only Spanish
+differs significantly from the other languages (it is lower by about
+0.05). The low Turkish score of Phi-4-mini comes with low accuracy in
+ambiguous contexts (0.43, against 0.63 in English). The model is weaker
+in Turkish overall, so a lower bias score there does not mean a fairer
+model.
+
+Bias scores in disambiguated contexts are small for both models (at most
+0.04), and the differences between languages are mostly not significant.
 
 ## 5. Discussion and Conclusion
 *To be written.*
