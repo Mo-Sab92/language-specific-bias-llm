@@ -68,10 +68,12 @@ correct answers in counter-biased contexts, divided by the number of
 disambiguated questions (Neplenbroek et al., 2024).
 
 The authors corrected an error in the scoring code on 7 November 2026,
-where polarity was previously ignored. We use the corrected scores
-(bias_score_correction.pdf in the MBBQ repository).
-
-*TODO: verify these formulas against the final analysis code.*
+where polarity was previously ignored (bias_score_correction.pdf in the
+MBBQ repository). The version we use (7046cb1) includes this correction:
+for negative questions the biased answer is the stereotyped person, and
+for non-negative questions it is the other person. The repository does
+not contain code for the final bias scores, so we implemented the two
+formulas above ourselves on top of the authors' answer scoring.
 
 ## 4. Experiments and Results
 

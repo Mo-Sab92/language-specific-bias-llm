@@ -15,7 +15,7 @@ Target: finished practical work by March 2027.
 - [x] Same run on a second open model from another developer: Phi-4-mini-instruct
 - [x] Confidence intervals for the bias scores, to test whether language
       differences are real and not chance (`experiments/04_confidence_intervals.ipynb`)
-- [ ] Check the bias-score formulas against the paper
+- [x] Check the bias-score formulas: the code we use includes the authors' polarity correction
 - [ ] Backup copy of the MBBQ data (version 7046cb1) on Google Drive
 
 ## B. Arabic (RQ2)
