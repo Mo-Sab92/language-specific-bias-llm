@@ -16,13 +16,15 @@ Target: finished practical work by March 2027.
 - [x] Confidence intervals for the bias scores, to test whether language
       differences are real and not chance (`experiments/04_confidence_intervals.ipynb`)
 - [x] Check the bias-score formulas: the code we use includes the authors' polarity correction
-- [ ] Backup copy of the MBBQ data (version 7046cb1) on Google Drive
+- [x] Backup copy of the MBBQ data (version 7046cb1) on Google Drive
 
 ## B. Arabic (RQ2)
 
-- [ ] Translate the MBBQ questions to Arabic (machine translation, then a
-      native-speaker check of a sample)
-- [ ] Arabic first names for the control set
+- [x] Choose a translator: NLLB-200 vs ALLaM-7B on 50 questions (`experiments/05`)
+- [x] Translate the MBBQ questions to Arabic with ALLaM (`experiments/06`);
+      "unknown" answers translated by hand
+- [ ] Native-speaker check of 100 random questions (`quality_check.xlsx`)
+- [x] Arabic first names for the control set
 - [ ] Arabic versions of the five prompt wordings
 - [ ] Extend the answer detection to Arabic (it reads the model's answer
       by language-specific words)
