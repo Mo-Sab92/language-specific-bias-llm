@@ -12,7 +12,7 @@ Target: finished practical work by March 2027.
 ## A. Baseline (RQ1)
 
 - [x] Full MBBQ run on Qwen3-4B-Instruct-2507 (`experiments/03_mbbq_full.ipynb`)
-- [ ] Same run on a second open model from another developer (one setting change)
+- [x] Same run on a second open model from another developer: Phi-4-mini-instruct
 - [ ] Confidence intervals for the bias scores, to test whether language
       differences are real and not chance
 - [ ] Check the bias-score formulas against the paper
