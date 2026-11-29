@@ -44,4 +44,4 @@ Target: finished practical work by March 2027.
 
 - [x] Clean up the repository and README; repository public
 - [x] Figures (`experiments/09_figures.ipynb`)
-- [ ] Introduction, related work, discussion and conclusion in `docs/report/report.md`
+- [x] Introduction, related work, discussion and conclusion in `docs/report/report.md`

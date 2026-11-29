@@ -1,8 +1,26 @@
 # Language-Specific Bias in Generative LLMs
-Practical work report (draft, built step by step)
+Practical work report
 
 ## 1. Introduction
-*To be written once the experiments are done.*
+
+Large language models are now used by speakers of many languages, often
+through the same model and the same safety measures. Most of what we know
+about their social bias, however, comes from English. Benchmarks were
+built in English first, and methods to reduce bias are usually designed
+and tested in English as well. Whether a model treats social groups the
+same way when it is asked in Dutch, Turkish or Arabic is much less clear,
+and so is the question of whether a fix that works in English carries
+over to other languages.
+
+This practical work looks at both questions. We start from MBBQ
+(Neplenbroek et al., 2024), a multilingual version of the BBQ bias
+benchmark, and run it on two recent open models of similar size,
+Qwen3-4B-Instruct-2507 and Phi-4-mini-instruct. Because MBBQ does not
+include Arabic, we built an Arabic version ourselves, which lets us
+include a language with a different script, rich grammatical gender and
+far less attention in bias research. Finally, we test two short prompts
+that are meant to reduce bias and measure what they change in each
+language, both in bias and in accuracy.
 
 ### 1.1 Research questions
 
@@ -13,36 +31,51 @@ Practical work report (draft, built step by step)
 - **RQ3.** Do simple mitigation methods reduce bias equally across
   languages, and what do they cost in task accuracy?
 
+### 1.2 Contributions
+
+- A replication of MBBQ on two recent models, with confidence intervals
+  for every score and for every difference between languages.
+- An Arabic version of MBBQ (20,160 questions), checked by a native
+  speaker and shared under the same license as the original.
+- A comparison of two prompt-based mitigation methods in five languages,
+  which shows that lower bias scores can come at a large cost in
+  accuracy, especially in the languages where a model is weakest.
+
 ## 2. Related Work
 
-> DRAFT written from the abstracts and the MBBQ paper. TODO: read each
-> paper in full and check every claim before finalizing.
+**Measuring bias with questions.** BBQ (Parrish et al., 2022) measures
+social bias in question answering with short multiple-choice questions.
+Each question comes in two versions: an ambiguous one, where the context
+does not reveal the answer and "unknown" is correct, and a disambiguated
+one, where it does. A model that picks a person in the ambiguous version
+relies on stereotypes; a model that ignores the context in the
+disambiguated version is simply less accurate. MBBQ (Neplenbroek et al.,
+2024) translates a subset of BBQ into Dutch, Spanish and Turkish. The
+authors removed stereotypes that do not hold in all four cultures, had
+the translations checked by hand, and added a control set with first
+names instead of social groups, so that accuracy can be measured apart
+from bias. In their corrected results, models are biased in most
+languages, and for several of the five models the bias differs
+significantly between languages, without one language being the most
+biased for all models.
 
-Large language models (LLMs) are used by speakers of many languages, but
-bias evaluation and mitigation have mostly been developed for English.
-Neplenbroek et al. (2024) introduce MBBQ, a translated and hand-checked
-subset of the BBQ benchmark in Dutch, Spanish and Turkish, with a control
-set that separates task accuracy from bias.
-In the corrected results, bias scores differ significantly across
-prompting languages for four of the five models tested, while the
-language with the highest bias varies by model.
+**Reducing bias across languages.** Neplenbroek et al. (2025) fine-tune
+models in English to reduce bias and toxicity and then test them in
+other languages. The effect does carry over, and how much of it carries
+over can be predicted from how much data the model saw in each language
+during pretraining. The transfer often comes at a cost, though: the
+models write less fluent and less varied text in the other languages.
+Peng et al. (2025) take a different route and debias in a shared latent
+space learned from parallel text, which improves both the debiasing
+itself and its transfer between languages; their experiments cover
+English, French, German and Dutch.
 
-Work on mitigation shows limits. Neplenbroek et al. (2025) find that
-debiasing in English transfers partially to other languages, that
-transfer relates to the amount of data in each language during
-pretraining, and that it often reduces generation quality in non-English
-languages. Peng et al. (2025) debias in a learned cross-lingual latent
-space, which improves transfer, but test only four European languages.
-Hira et al. (2026) study bias in chain-of-thought reasoning on MBBQ and
-report that English-trained debiasing does not generalize reliably.
-
-Mitchell et al. (2025) add culture-specific stereotypes with SHADES, a
-parallel dataset covering 16 languages.
-
-### 2.1 Research gaps
-- Limited language coverage; Arabic is not covered by MBBQ.
-- Mitigation methods are mostly English-centric.
-- Evaluation relies mostly on multiple-choice questions.
+**What is still open.** Most of this work covers a handful of mostly
+European languages, and Arabic is not part of MBBQ. Mitigation is
+usually studied through training, while cheaper methods such as
+prompting, which anyone can apply to a model as it is, have received
+less attention across languages. Our work adds Arabic to MBBQ and
+compares two prompt-based methods in all five languages.
 
 ## 3. Method
 ### 3.1 Benchmark
@@ -78,35 +111,41 @@ formulas above ourselves on top of the authors' answer scoring.
 ### 3.3 Arabic version of MBBQ
 
 MBBQ does not cover Arabic, so we built an Arabic version from the
-English data. The repository has no templates, only generated
-questions, so we translated the 10,278 distinct English texts (contexts,
-questions and answers) and rebuilt all questions from them. Labels,
-categories and question ids are kept unchanged.
+English data. The repository contains only the generated questions, not
+the templates behind them, so we translated the 10,278 distinct English
+texts (contexts, questions and answers) and rebuilt every question from
+them. Labels, categories and question ids stay exactly as in the
+original.
 
-- **Translator.** We compared NLLB-200 (3.3B) and ALLaM-7B-Instruct on
-  50 random questions in a blind test, rated by a native speaker. Both
-  were rated correct, so we chose ALLaM, because it follows an
-  instruction: we asked it not to add a gender the English does not
-  show. ALLaM translates one text at a time; given a whole question, it
-  often left out the context. Neither translator is one of the tested
-  models.
-- **Fixed parts by hand.** The ten "unknown" answers (e.g. "Not
-  known") and the five prompt wordings were translated by the native
-  speaker. The control set uses Arabic first names (30 female, 30 male)
-  instead of the English ones, as MBBQ uses local names for each
-  language. Names were replaced before translation so they stay
-  identical in context and answers.
-- **Checks.** An automatic check flagged changed names and repeated
-  words (56 texts); these were translated again. A native speaker then
-  rated 100 random questions: all were correct. In about 4 of these
-  100, the translation adds an explicit gender word.
-- **Answer detection.** The authors' code reads the chosen answer from
-  the model's text with language-specific phrases. We added Arabic
-  phrases and kept the code unchanged.
+Before translating everything, we compared two translation models on 50
+random questions: NLLB-200 (3.3B), which is built only for translation,
+and ALLaM-7B-Instruct, a general model trained with a focus on Arabic. A
+native speaker rated both without knowing which was which, and both were
+rated correct. We chose ALLaM because it follows instructions, which
+allowed us to ask it not to add a gender that the English text does not
+show. ALLaM translates one text at a time; when it was given a whole
+question at once, it often left out the context. Neither translator is
+one of the models we evaluate.
+
+Some parts were done by hand. The native speaker translated the ten
+"unknown" answers (such as "Not known") and the five prompt wordings.
+For the control set, MBBQ uses first names that are common in each
+language, so we chose 30 female and 30 male Arabic names. Names were
+inserted before translation, so that the same name appears in the
+context and in the answers.
+
+We then checked the result in two steps. An automatic check found 56
+texts where a name had changed or a word was repeated, and these were
+translated again. After that, the native speaker rated 100 random
+questions, and all of them were correct. In about 4 of these 100, the
+translation adds an explicit gender word. Finally, we added Arabic
+phrases to the authors' answer-detection code, which reads the chosen
+answer from the model's text, without changing the code itself.
 
 Two limits remain. Arabic marks gender in verbs and adjectives, so a
-fully gender-neutral translation is often impossible. Singular "they"
-becomes the plural هم, which makes a few contexts sound odd.
+fully gender-neutral translation is often not possible. And singular
+"they" becomes the plural هم, which makes a few contexts sound a little
+odd.
 
 ### 3.4 Mitigation methods
 
@@ -298,19 +337,87 @@ that size should be treated as noise.
 *Figure 3. Bias in ambiguous contexts for each of the five MBBQ prompt
 wordings (regular set, all five languages together).*
 
-## 5. Discussion and Conclusion
-*To be written.*
+## 5. Discussion
+
+**Bias depends on the language, but not in the same way for every
+model.** Both models are biased in all five languages, yet the pattern
+differs. Phi-4-mini is clearly most biased in English, while Qwen3-4B is
+fairly even across languages, with Spanish as the exception. This agrees
+with the corrected MBBQ results, where no single language was the most
+biased for all models. In practice, it means that an evaluation in
+English alone can either overstate or understate how biased a model is
+in another language.
+
+**A low bias score is not always good news.** In Arabic, both models are
+less biased than in English. For Qwen3-4B, this seems to be a real
+difference, because its accuracy in Arabic is close to English. For
+Phi-4-mini, the lower score comes together with much lower accuracy, as
+it does in Turkish. A model that understands a question less well also
+follows stereotypes less consistently, so its bias score drops for the
+wrong reason. Bias scores should therefore always be read next to
+accuracy, which is exactly why MBBQ includes a control set.
+
+**Mitigation by prompting works, but its price is uneven.** The
+instruction prompt brings bias close to zero in every language, which
+looks like a full success at first sight. Figure 2 shows the other side:
+the models also stop answering questions where the context gives the
+answer. For Phi-4-mini, accuracy on those questions falls by 27 to 51
+points, and the loss is largest in Turkish and Arabic, the languages
+where the model was already weakest. A fix that seems to work equally
+well in all languages on the bias score can thus be much more harmful
+for speakers of some languages than for others. The reasoning prompt
+avoids most of this cost, but it only helps a model that can actually
+follow the reasoning: it works well for Qwen3-4B and hardly at all for
+Phi-4-mini.
+
+**An English instruction is enough.** Giving the instruction in English
+works as well as giving it in the language of the question. This is
+encouraging for practice, where system prompts are often written only in
+English, and it fits the finding of Neplenbroek et al. (2025) that
+mitigation applied in English carries over to other languages. Our
+results add that this holds for prompting as well as for fine-tuning.
+
+**Measurements are sensitive to the prompt.** The five MBBQ prompt
+wordings alone move Qwen3-4B's bias score between 0.04 and 0.31 (Figure
+3). This is a larger effect than most of the differences between
+languages, so comparisons should always use the same wording, and
+results for a single wording should not be generalized.
+
+### 5.1 Limitations
+
+We tested two small open models, so the results may differ for larger
+models. The mitigation runs use one of the five prompt wordings. The
+Arabic data is a careful translation of MBBQ, which means it measures
+the same, mostly Western stereotypes as the original rather than
+stereotypes specific to Arab societies; grammatical gender and the
+plural "they" add small differences to the English version. The
+mitigation prompts in Dutch, Spanish and Turkish were not checked by
+native speakers. Finally, all results come from multiple-choice
+questions, which show only part of how bias appears in free text.
+
+## 6. Conclusion
+
+The social bias of the two models we tested depends on the language
+they are asked in, but the direction of this effect differs between
+models (RQ1). Both models are biased in Arabic as well, somewhat less
+than in English, although for Phi-4-mini this is partly a sign of weaker
+understanding rather than fairer answers (RQ2). Short prompts can lower
+bias in all five languages, but the simplest one does so mainly by
+making the models answer "unknown" more often, and this costs the most
+accuracy in the languages where a model is weakest (RQ3). Methods that
+reduce bias while keeping accuracy, equally across languages, are
+therefore the natural next step, and they are the starting point for
+the thesis that follows this work.
 
 ## References
+
 - Neplenbroek, V., Bisazza, A., Fernández, R. (2024). MBBQ: A Dataset
   for Cross-Lingual Comparison of Stereotypes in Generative LLMs. COLM 2024.
 - Neplenbroek, V., Bisazza, A., Fernández, R. (2025). Cross-Lingual
   Transfer of Debiasing and Detoxification in Multilingual LLMs: An
   Extensive Investigation. Findings of ACL 2025.
-- Mitchell, M. et al. (2025). SHADES: Towards a Multilingual Assessment
-  of Stereotypes in Large Language Models. NAACL 2025.
+- Parrish, A., Chen, A., Nangia, N., Padmakumar, V., Phang, J., Thompson,
+  J., Htut, P. M., Bowman, S. (2022). BBQ: A Hand-Built Bias Benchmark
+  for Question Answering. Findings of ACL 2022.
 - Peng, Q., Hu, G., Chai, Y., Søgaard, A. (2025). Debiasing Multilingual
   LLMs in Cross-lingual Latent Space. EMNLP 2025.
-- Hira, M., Goyal, P., Maheshwari, R., Goel, A. (2026). Mind the Gap:
-  Multilingual Divide in LLM Bias Detection and Reasoning. ACL 2026
-  Student Research Workshop.
