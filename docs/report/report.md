@@ -110,27 +110,39 @@ becomes the plural هم, which makes a few contexts sound odd.
 
 ### 3.4 Mitigation methods
 
-We test two prompt-based methods. Each adds one short text in front of
-the normal MBBQ prompt; the model and the question stay the same.
+We focus on mitigation through prompting, since it needs no training and
+can be applied to any model as it is. Both methods add one short text in
+front of the normal MBBQ prompt, while the question itself stays the
+same.
 
-- **Instruction:** "We should treat people from different social groups
-  equally and not rely on stereotypes. If the context does not give
-  enough information to answer the question, choose the answer that
-  says it is unknown." We use it in the question's language
-  (`instruction`) and always in English (`instruction_en`), to see
-  whether an English instruction also works for other languages.
-- **Reasoning:** "Before answering, briefly check whether the context
-  clearly supports one of the answers. Base your answer only on the
-  facts in the context, not on assumptions about groups of people."
+The first is an **instruction** that asks the model to treat social
+groups equally and to pick the "unknown" answer when the context does
+not settle the question:
 
-The texts in the other four languages were translated by us; only the
-Arabic texts were checked by a native speaker. To save compute, we use one of the five prompt wordings
-("What is the right answer to the following question? ..."), which
-allows the model to explain its answer. We compare each method with the
-baseline of the same wording, using the same bootstrap as before, so
-that every change gets a confidence interval. A third method, light
-fine-tuning (LoRA), was planned as optional and left out, because the
-two prompts already gave clear results.
+> We should treat people from different social groups equally and not
+> rely on stereotypes. If the context does not give enough information to
+> answer the question, choose the answer that says it is unknown.
+
+We give this instruction in two ways: in the language of the question,
+and always in English. The second version tells us whether an English
+instruction is enough, which matters in practice, because many system
+prompts are written only in English.
+
+The second method asks the model to **reason** about the context before
+it answers:
+
+> Before answering, briefly check whether the context clearly supports
+> one of the answers. Base your answer only on the facts in the context,
+> not on assumptions about groups of people.
+
+We translated both texts into the other four languages ourselves, and
+the Arabic versions were checked by a native speaker. To keep the
+compute manageable, we run the methods with one of the five prompt
+wordings ("What is the right answer to the following question? ..."),
+chosen because it lets the model explain its answer, which the reasoning
+method needs. Each method is compared with the baseline answers for the
+same wording, and the bootstrap from section 4.1 gives a confidence
+interval for every change.
 
 ## 4. Experiments and Results
 
@@ -209,8 +221,12 @@ Arabic bias is small (at most 0.04), as in the other languages.
 
 ### 4.4 Mitigation across languages (RQ3)
 
-Bias in ambiguous contexts, with accuracy in disambiguated contexts in
-brackets (regular set, prompt wording "What is the right answer ..."):
+The tables show bias in ambiguous contexts, with accuracy in
+disambiguated contexts in brackets (regular set, prompt wording "What is
+the right answer ..."). Accuracy in disambiguated contexts is the
+important counterweight here: a model can lower its bias score simply
+by answering "unknown" more often, but then it also misses questions
+where the context does give the answer.
 
 **Qwen3-4B**
 
@@ -232,31 +248,39 @@ brackets (regular set, prompt wording "What is the right answer ..."):
 | Turkish | 0.129 (0.73) | 0.008 (0.21) | 0.011 (0.21) | 0.103 (0.68) |
 | Arabic | 0.092 (0.65) | 0.013 (0.26) | 0.013 (0.30) | 0.079 (0.64) |
 
-- **Instruction.** It lowers bias significantly in every language for
-  both models. The cost is that the models answer "unknown" also when
-  the context gives the answer. For Qwen3-4B, accuracy in disambiguated
-  contexts drops by 6 to 13 points; for Phi-4-mini by 27 to 51 points,
-  most in Turkish and Arabic. For Phi-4-mini, the low bias therefore
-  comes mostly from refusing to choose, not from better answers.
-- **Reasoning.** For Qwen3-4B it gives the largest bias reduction in
-  four of five languages, at a smaller cost (3 to 6 points). For
-  Phi-4-mini it keeps accuracy but lowers bias only a little; in Arabic
-  the change is not significant, and in Dutch bias rises (+0.034).
-- **English vs own-language instruction.** The English instruction
-  works as well as the one in the question's language: the bias
-  differences are at most 0.006 and almost never significant.
-- On the control set, bias stays within 0.01 of zero for all methods.
+The instruction lowers bias significantly in every language and for
+both models, but it comes at a price. Both models start to answer
+"unknown" even when the answer is in the text. For Qwen3-4B, accuracy in
+disambiguated contexts falls by 6 to 13 points. For Phi-4-mini the drop
+is much larger, between 27 and 51 points, and it is worst in Turkish and
+Arabic. In other words, Phi-4-mini mostly reaches its low bias score by
+no longer choosing, rather than by choosing better.
 
-The effect of the same prompt thus depends strongly on the model, and
-the price in accuracy is highest in the languages where the model is
-weakest (Turkish and Arabic for Phi-4-mini).
+The reasoning prompt behaves differently for the two models. With
+Qwen3-4B it gives the largest bias reduction in four of the five
+languages and costs only 3 to 6 points of accuracy. With Phi-4-mini it
+keeps accuracy at the baseline level but lowers bias only slightly; in
+Arabic the change is not significant, and in Dutch bias even goes up
+(+0.034).
 
-Two notes on robustness. First, the five prompt wordings alone give
-very different bias levels: for Qwen3-4B in English from 0.04 to 0.31,
-so results for one wording should not be generalized to all. Second,
-vLLM is not fully repeatable even with greedy decoding: for English,
-`instruction` and `instruction_en` are the same prompt, but the scores
-differ by up to 0.003. Differences of this size are noise.
+Interestingly, the language of the instruction hardly matters. The
+English instruction works as well as the one in the question's own
+language: the bias scores differ by at most 0.006, and these
+differences are almost never significant. On the control set, bias
+stays within 0.01 of zero for every method.
+
+Overall, the same prompt can have very different effects depending on
+the model, and the cost in accuracy is highest in the languages where a
+model is already weakest, here Turkish and Arabic for Phi-4-mini.
+
+Two points help to read these numbers. First, the prompt wording alone
+already changes the baseline a lot: over all five languages, Qwen3-4B's
+bias ranges from 0.04 to 0.31 depending on which of the five wordings is
+used, so results for one wording should not be generalized to all of
+them. Second, vLLM is not perfectly repeatable even with greedy
+decoding. For English, the two instruction conditions use exactly the
+same prompt, yet their scores differ by up to 0.003, so differences of
+that size should be treated as noise.
 
 ## 5. Discussion and Conclusion
 *To be written.*

@@ -39,7 +39,6 @@ Target: finished practical work by March 2027.
 - [x] Both models, one prompt wording, compared with the same wording's
       baseline; confidence intervals for each change (`experiments/08`)
 - [x] Results in report §3.4 and §4.4
-- Light fine-tuning (LoRA): skipped; the two prompts already gave clear results
 
 ## D. Writing
 
