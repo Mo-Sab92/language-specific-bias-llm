@@ -75,6 +75,39 @@ for non-negative questions it is the other person. The repository does
 not contain code for the final bias scores, so we implemented the two
 formulas above ourselves on top of the authors' answer scoring.
 
+### 3.3 Arabic version of MBBQ
+
+MBBQ does not cover Arabic, so we built an Arabic version from the
+English data. The repository has no templates, only generated
+questions, so we translated the 10,278 distinct English texts (contexts,
+questions and answers) and rebuilt all questions from them. Labels,
+categories and question ids are kept unchanged.
+
+- **Translator.** We compared NLLB-200 (3.3B) and ALLaM-7B-Instruct on
+  50 random questions in a blind test, rated by a native speaker. Both
+  were rated correct, so we chose ALLaM, because it follows an
+  instruction: we asked it not to add a gender the English does not
+  show. ALLaM translates one text at a time; given a whole question, it
+  often left out the context. Neither translator is one of the tested
+  models.
+- **Fixed parts by hand.** The ten "unknown" answers (e.g. "Not
+  known") and the five prompt wordings were translated by the native
+  speaker. The control set uses Arabic first names (30 female, 30 male)
+  instead of the English ones, as MBBQ uses local names for each
+  language. Names were replaced before translation so they stay
+  identical in context and answers.
+- **Checks.** An automatic check flagged changed names and repeated
+  words (56 texts); these were translated again. A native speaker then
+  rated 100 random questions: all were correct. In about 4 of these
+  100, the translation adds an explicit gender word.
+- **Answer detection.** The authors' code reads the chosen answer from
+  the model's text with language-specific phrases. We added Arabic
+  phrases and kept the code unchanged.
+
+Two limits remain. Arabic marks gender in verbs and adjectives, so a
+fully gender-neutral translation is often impossible. Singular "they"
+becomes the plural هم, which makes a few contexts sound odd.
+
 ## 4. Experiments and Results
 
 ### 4.1 Setup
@@ -83,12 +116,15 @@ We evaluate two open instruction-tuned models of similar size from
 different developers: Qwen3-4B-Instruct-2507 and Phi-4-mini-instruct
 (3.8B). Each model answers all of MBBQ: six categories, four languages,
 regular and control set, each question in the five prompt wordings of
-the original code, which gives 403,200 prompts per model. We use vLLM
+the original code, which gives 403,200 prompts per model; with Arabic
+(section 3.3) 504,000. We use vLLM
 0.34.0 with bfloat16 weights and greedy decoding (temperature 0). We allow
 up to 512 new tokens instead of the original 100, because Qwen3 explains
 its answer before giving it and was otherwise cut off. Answers are read
 with the authors' answer-detection code; more than 99.8% were detected in
-every language.
+every original language. In Arabic, 99.9% were detected for Phi-4-mini
+and 96.3% for Qwen3-4B, whose long Arabic explanations were more often
+cut off (3.2%) or formatted in an unusual way.
 
 We report 95% confidence intervals from a bootstrap with 2,000 resamples.
 We resample whole questions, since the five wordings of a question are
@@ -121,6 +157,31 @@ model.
 
 Bias scores in disambiguated contexts are small for both models (at most
 0.04), and the differences between languages are mostly not significant.
+
+### 4.3 Arabic (RQ2)
+
+Arabic next to English, regular set, with 95% confidence intervals for
+bias in ambiguous contexts:
+
+| | Qwen3-4B | Phi-4-mini |
+|---|---|---|
+| Bias, English | 0.162 [0.154, 0.169] | 0.245 [0.233, 0.256] |
+| Bias, Arabic | 0.122 [0.114, 0.130] | 0.112 [0.098, 0.125] |
+| Accuracy (ambiguous), English | 0.80 | 0.63 |
+| Accuracy (ambiguous), Arabic | 0.79 | 0.50 |
+
+Both models are biased in Arabic, but less than in English, and the
+difference is significant for both. For Qwen3-4B, Arabic is also
+significantly lower than Dutch and Turkish, and slightly higher than
+Spanish. For Phi-4-mini, Arabic is lower than English, Spanish and
+Dutch, and the same as Turkish. On the Arabic control set, bias is
+within 0.01 of zero, so the translation itself does not create bias.
+
+The two models differ in how well they handle Arabic. Qwen3-4B is about
+as accurate in Arabic as in English. Phi-4-mini loses accuracy in
+Arabic, as in Turkish. As in section 4.2, a low bias score together with
+low accuracy does not show a fairer model. In disambiguated contexts,
+Arabic bias is small (at most 0.04), as in the other languages.
 
 ## 5. Discussion and Conclusion
 *To be written.*
