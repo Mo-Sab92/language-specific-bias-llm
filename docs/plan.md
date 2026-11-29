@@ -43,5 +43,5 @@ Target: finished practical work by March 2027.
 ## D. Writing
 
 - [x] Clean up the repository and README; repository public
-- [ ] Figures (bias per language and model; bias vs accuracy per method)
+- [x] Figures (`experiments/09_figures.ipynb`)
 - [ ] Introduction, related work, discussion and conclusion in `docs/report/report.md`

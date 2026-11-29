@@ -65,6 +65,7 @@ The notebooks:
 | `06_translate_arabic` | Builds the Arabic MBBQ | Colab |
 | `07_mitigation` | Instruction and reasoning prompts | Colab (L4/A100) |
 | `08_mitigation_ci` | Intervals for each change against the baseline | Laptop |
+| `09_figures` | The figures of the report | Laptop |
 
 To reproduce a run, open a Colab notebook, choose an L4 or A100 GPU and
 run the cells from the top; each notebook explains its settings. The

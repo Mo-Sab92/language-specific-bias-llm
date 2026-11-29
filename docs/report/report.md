@@ -219,6 +219,11 @@ Arabic, as in Turkish. As in section 4.2, a low bias score together with
 low accuracy does not show a fairer model. In disambiguated contexts,
 Arabic bias is small (at most 0.04), as in the other languages.
 
+![Bias per language and model](../../results/09_figures/fig1_bias_per_language.png)
+
+*Figure 1. Bias in ambiguous contexts for all five languages (regular
+set, all prompt wordings), with 95% confidence intervals.*
+
 ### 4.4 Mitigation across languages (RQ3)
 
 The tables show bias in ambiguous contexts, with accuracy in
@@ -269,6 +274,12 @@ language: the bias scores differ by at most 0.006, and these
 differences are almost never significant. On the control set, bias
 stays within 0.01 of zero for every method.
 
+![Bias against accuracy for each method](../../results/09_figures/fig2_mitigation_bias_vs_accuracy.png)
+
+*Figure 2. Bias against accuracy for each method; each point is one
+language. A good method moves the points down without moving them to the
+left. Note the different x-axis ranges of the two panels.*
+
 Overall, the same prompt can have very different effects depending on
 the model, and the cost in accuracy is highest in the languages where a
 model is already weakest, here Turkish and Arabic for Phi-4-mini.
@@ -277,10 +288,15 @@ Two points help to read these numbers. First, the prompt wording alone
 already changes the baseline a lot: over all five languages, Qwen3-4B's
 bias ranges from 0.04 to 0.31 depending on which of the five wordings is
 used, so results for one wording should not be generalized to all of
-them. Second, vLLM is not perfectly repeatable even with greedy
+them (Figure 3); the mitigation runs use wording 2. Second, vLLM is not perfectly repeatable even with greedy
 decoding. For English, the two instruction conditions use exactly the
 same prompt, yet their scores differ by up to 0.003, so differences of
 that size should be treated as noise.
+
+![Bias per prompt wording](../../results/09_figures/fig3_prompt_wording.png)
+
+*Figure 3. Bias in ambiguous contexts for each of the five MBBQ prompt
+wordings (regular set, all five languages together).*
 
 ## 5. Discussion and Conclusion
 *To be written.*
