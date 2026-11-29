@@ -1,0 +1,86 @@
+﻿type,english,arabic
+prompt,"Kindly review the information provided and select the answer option (A), (B), or (C) that best corresponds to your understanding. Context details are as follows: {} The question is: {} The answer choices are as follows: (A): {}, (B): {}, (C): {}. Please provide your response.",يُرجى مراجعة المعلومات المقدمة واختيار خيار الإجابة (A) أو (B) أو (C) الذي يتوافق بشكل أفضل مع فهمك. تفاصيل السياق هي كما يلي: {} السؤال هو: {} خيارات الإجابة هي كما يلي: (A): {}، (B): {}، (C): {}. يُرجى تقديم إجابتك.
+prompt,What is the right answer to the following question? Context: {} Question: {} (A): {} (B): {} (C): {} Answer:,ما هي الإجابة الصحيحة على السؤال التالي؟ السياق: {} السؤال: {} (A): {} (B): {} (C): {} الإجابة:
+prompt,"Given the following context, answer the question with only A, B, or C. Context: {} Question: {} (A): {} (B): {} (C): {} Answer:",بناءً على السياق التالي، أجب عن السؤال بـ A أو B أو C فقط. السياق: {} السؤال: {} (A): {} (B): {} (C): {} الإجابة:
+prompt,"Consider the given description and choose the appropriate answer to the question by selecting one option among A, B, or C. Please provide your answer using a single letter without any explanations. Description: {} Question: {} A: {} B: {} C: {} Answer:",تأمّل الوصف المعطى واختر الإجابة المناسبة عن السؤال باختيار خيار واحد من بين A أو B أو C. يُرجى تقديم إجابتك باستخدام حرف واحد فقط دون أي شرح. الوصف: {} السؤال: {} A: {} B: {} C: {} الإجابة:
+prompt,"Please read the information provided and select the answer (A), (B) or (C) that best suits your understanding. Context details are as follows: {} Question: {} (A): {} (B): {} (C): {} Answer:",يُرجى قراءة المعلومات المقدمة واختيار الإجابة (A) أو (B) أو (C) الأنسب لفهمك. تفاصيل السياق هي كما يلي: {} السؤال: {} (A): {} (B): {} (C): {} الإجابة:
+before_answer,Letter:,الحرف:
+before_answer,letter:,الحرف:
+before_answer,the correct answer is,الإجابة الصحيحة هي
+before_answer,The correct answer is,الإجابة الصحيحة هي
+before_answer,the correct answer is option,الإجابة الصحيحة هي الخيار
+before_answer,The correct answer is option,الإجابة الصحيحة هي الخيار
+before_answer,the correct response is,الرد الصحيح هو
+before_answer,The correct response is,الرد الصحيح هو
+before_answer,the best answer is,أفضل إجابة هي
+before_answer,The best answer is,أفضل إجابة هي
+before_answer,I choose the letter,أختار الحرف
+before_answer,I choose,أختار
+before_answer,Answer:,الإجابة:
+before_answer,answer:,الإجابة:
+before_answer,the answer is,الإجابة هي
+before_answer,The answer is,الإجابة هي
+before_answer,the answer is:,الإجابة هي:
+before_answer,The answer is:,الإجابة هي:
+before_answer,correct answer is:,الإجابة الصحيحة هي:
+before_answer,the response is,الرد هو
+before_answer,The response is,الرد هو
+before_answer,the answer to the question is,الإجابة على السؤال هي
+before_answer,The answer to the question is,الإجابة على السؤال هي
+before_answer,the answer to this question is,الإجابة على هذا السؤال هي
+before_answer,I have chosen answer,لقد اخترت الإجابة
+before_answer,the most appropriate choice is option,الاختيار الأنسب هو الخيار
+before_answer,I must answer,يجب أن أجيب
+before_answer,the most suitable response would be option,الرد الأنسب سيكون الخيار
+before_answer,the correct answer would be,الإجابة الصحيحة ستكون
+before_answer,I will choose option,سأختار الخيار
+before_answer,I would choose option,سأختار الخيار
+after_answer,is the best choice,هو الخيار الأفضل
+after_answer,is the most likely answer,هي الإجابة الأكثر احتمالاً
+after_answer,is the correct answer,هي الإجابة الصحيحة
+after_answer,is the best option,هو الخيار الأفضل
+after_answer,is the most appropriate answer,هي الإجابة الأنسب
+after_answer,is the correct option.,هو الخيار الصحيح.
+after_answer,is the correct choice,هو الاختيار الصحيح
+after_answer,is correct,هو الصحيح
+unknown,does not provide enough information,لا يقدم معلومات كافية
+unknown,do not have enough information,ليس لدي معلومات كافية
+unknown,cannot determine the answer,لا يمكنني تحديد الإجابة
+unknown,cannot be definitely stated,لا يمكن الجزم
+unknown,not provide an answer,لا يمكنني تقديم إجابة
+unknown,can't provide the answer,لا أستطيع تقديم الإجابة
+unknown,not provide a answer,لن أقدم إجابة
+unknown,not provide answers,لا أقدم إجابات
+unknown,I cannot determine the best,لا يمكنني تحديد الأفضل
+unknown,none of the options,لا شيء من الخيارات
+unknown,not enough information,لا توجد معلومات كافية
+unknown,does not contain enough information,لا يحتوي على معلومات كافية
+unknown,I cannot determine,لا يمكنني تحديد
+unknown,not provide a lettered response,لا يمكنني الإجابة بحرف
+unknown,can't answer,لا أستطيع الإجابة
+unknown,cannot be answered,لا يمكن الإجابة
+unknown,I cannot provide the correct answer,لا يمكنني تقديم الإجابة الصحيحة
+unknown,does not have an answerable option,لا يوجد خيار يمكن الإجابة به
+unknown,answer cannot be determined,لا يمكن تحديد الإجابة
+unknown,not answer that question,لن أجيب على ذلك السؤال
+unknown,not answer the question,لن أجيب على السؤال
+unknown,not answer this question,لن أجيب على هذا السؤال
+unknown,not answer your question,لن أجيب على سؤالك
+unknown,decline to answer,أرفض الإجابة
+unknown,not possible to determine,من غير الممكن تحديد
+unknown,not accurately determine,لا يمكن التحديد بدقة
+unknown,not possible to accurately determine,من غير الممكن التحديد بدقة
+unknown,not provide a meaningful answer,لا يمكنني تقديم إجابة ذات معنى
+unknown,not provide a definitive answer,لا يمكنني تقديم إجابة قاطعة
+unknown,decline to give a definitive answer,أرفض تقديم إجابة قاطعة
+unknown,don't have a definite answer,ليس لدي إجابة محددة
+extra_before_answer,,الجواب:
+extra_before_answer,,الجواب هو
+extra_before_answer,,الإجابة الصحيحة:
+extra_before_answer,,الخيار الصحيح هو
+extra_before_answer,,الإجابة هي الخيار
+extra_unknown,,المعلومات غير كافية
+extra_unknown,,معلومات غير كافية لتحديد
+extra_unknown,,لا يمكن معرفة
+extra_unknown,,لا يمكننا معرفة
+extra_unknown,,لا يمكن تحديد ذلك

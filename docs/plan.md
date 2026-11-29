@@ -23,7 +23,8 @@ Target: finished practical work by March 2027.
 - [x] Choose a translator: NLLB-200 vs ALLaM-7B on 50 questions (`experiments/05`)
 - [x] Translate the MBBQ questions to Arabic with ALLaM (`experiments/06`);
       "unknown" answers translated by hand
-- [ ] Native-speaker check of 100 random questions (`quality_check.xlsx`)
+- [x] Native-speaker check of 100 random questions (`quality_check.xlsx`): all rated correct;
+      explicit gender words added in about 4 of 100 (automatic count)
 - [x] Arabic first names for the control set
 - [ ] Arabic versions of the five prompt wordings
 - [ ] Extend the answer detection to Arabic (it reads the model's answer
