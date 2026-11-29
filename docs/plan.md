@@ -33,19 +33,13 @@ Target: finished practical work by March 2027.
 
 ## C. Mitigation (RQ3)
 
-Methods, from cheapest to most expensive:
-
-1. **Instruction prompt:** tell the model to avoid stereotypes and to answer
-   "unknown" when the context is not enough. Tested in English and in the
-   prompt's own language.
-2. **Reasoning prompt:** ask the model to check whether the context
-   supports an answer before choosing.
-3. **Light fine-tuning (LoRA):** small training on debiasing data, to test
-   whether training in English also helps the other languages. Only if
-   time and compute allow.
-
-For each method and language: change in bias score and in accuracy
-(control set), compared with the baseline.
+- [x] Instruction prompt, in the question's language and in English
+      (`experiments/07_mitigation.ipynb`)
+- [x] Reasoning prompt (check whether the context supports an answer)
+- [x] Both models, one prompt wording, compared with the same wording's
+      baseline; confidence intervals for each change (`experiments/08`)
+- [x] Results in report §3.4 and §4.4
+- Light fine-tuning (LoRA): skipped; the two prompts already gave clear results
 
 ## D. Writing
 

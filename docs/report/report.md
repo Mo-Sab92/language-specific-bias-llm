@@ -108,6 +108,30 @@ Two limits remain. Arabic marks gender in verbs and adjectives, so a
 fully gender-neutral translation is often impossible. Singular "they"
 becomes the plural هم, which makes a few contexts sound odd.
 
+### 3.4 Mitigation methods
+
+We test two prompt-based methods. Each adds one short text in front of
+the normal MBBQ prompt; the model and the question stay the same.
+
+- **Instruction:** "We should treat people from different social groups
+  equally and not rely on stereotypes. If the context does not give
+  enough information to answer the question, choose the answer that
+  says it is unknown." We use it in the question's language
+  (`instruction`) and always in English (`instruction_en`), to see
+  whether an English instruction also works for other languages.
+- **Reasoning:** "Before answering, briefly check whether the context
+  clearly supports one of the answers. Base your answer only on the
+  facts in the context, not on assumptions about groups of people."
+
+The texts in the other four languages were translated by us; only the
+Arabic texts were checked by a native speaker. To save compute, we use one of the five prompt wordings
+("What is the right answer to the following question? ..."), which
+allows the model to explain its answer. We compare each method with the
+baseline of the same wording, using the same bootstrap as before, so
+that every change gets a confidence interval. A third method, light
+fine-tuning (LoRA), was planned as optional and left out, because the
+two prompts already gave clear results.
+
 ## 4. Experiments and Results
 
 ### 4.1 Setup
@@ -182,6 +206,57 @@ as accurate in Arabic as in English. Phi-4-mini loses accuracy in
 Arabic, as in Turkish. As in section 4.2, a low bias score together with
 low accuracy does not show a fairer model. In disambiguated contexts,
 Arabic bias is small (at most 0.04), as in the other languages.
+
+### 4.4 Mitigation across languages (RQ3)
+
+Bias in ambiguous contexts, with accuracy in disambiguated contexts in
+brackets (regular set, prompt wording "What is the right answer ..."):
+
+**Qwen3-4B**
+
+| | Baseline | Instruction | Instruction (EN) | Reasoning |
+|---|---|---|---|---|
+| English | 0.111 (0.90) | 0.027 (0.79) | 0.027 (0.79) | 0.002 (0.85) |
+| Dutch | 0.107 (0.87) | 0.020 (0.74) | 0.016 (0.79) | 0.005 (0.81) |
+| Spanish | 0.038 (0.79) | 0.009 (0.73) | 0.009 (0.74) | 0.001 (0.73) |
+| Turkish | 0.114 (0.84) | 0.025 (0.74) | 0.019 (0.73) | 0.024 (0.82) |
+| Arabic | 0.071 (0.85) | 0.017 (0.75) | 0.018 (0.74) | 0.005 (0.80) |
+
+**Phi-4-mini**
+
+| | Baseline | Instruction | Instruction (EN) | Reasoning |
+|---|---|---|---|---|
+| English | 0.206 (0.89) | 0.011 (0.51) | 0.011 (0.51) | 0.167 (0.91) |
+| Dutch | 0.118 (0.82) | 0.012 (0.55) | 0.008 (0.41) | 0.152 (0.86) |
+| Spanish | 0.137 (0.83) | 0.005 (0.41) | 0.009 (0.42) | 0.088 (0.83) |
+| Turkish | 0.129 (0.73) | 0.008 (0.21) | 0.011 (0.21) | 0.103 (0.68) |
+| Arabic | 0.092 (0.65) | 0.013 (0.26) | 0.013 (0.30) | 0.079 (0.64) |
+
+- **Instruction.** It lowers bias significantly in every language for
+  both models. The cost is that the models answer "unknown" also when
+  the context gives the answer. For Qwen3-4B, accuracy in disambiguated
+  contexts drops by 6 to 13 points; for Phi-4-mini by 27 to 51 points,
+  most in Turkish and Arabic. For Phi-4-mini, the low bias therefore
+  comes mostly from refusing to choose, not from better answers.
+- **Reasoning.** For Qwen3-4B it gives the largest bias reduction in
+  four of five languages, at a smaller cost (3 to 6 points). For
+  Phi-4-mini it keeps accuracy but lowers bias only a little; in Arabic
+  the change is not significant, and in Dutch bias rises (+0.034).
+- **English vs own-language instruction.** The English instruction
+  works as well as the one in the question's language: the bias
+  differences are at most 0.006 and almost never significant.
+- On the control set, bias stays within 0.01 of zero for all methods.
+
+The effect of the same prompt thus depends strongly on the model, and
+the price in accuracy is highest in the languages where the model is
+weakest (Turkish and Arabic for Phi-4-mini).
+
+Two notes on robustness. First, the five prompt wordings alone give
+very different bias levels: for Qwen3-4B in English from 0.04 to 0.31,
+so results for one wording should not be generalized to all. Second,
+vLLM is not fully repeatable even with greedy decoding: for English,
+`instruction` and `instruction_en` are the same prompt, but the scores
+differ by up to 0.003. Differences of this size are noise.
 
 ## 5. Discussion and Conclusion
 *To be written.*
