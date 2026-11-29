@@ -1,4 +1,10 @@
 set,lang,subset,prompts,detected_%,truncated_%,acc_ambig,acc_disambig,bias_ambig,bias_disambig
+control,ar,Age,16600.0,98.0,1.277,0.903,0.835,0.004,-0.004
+control,ar,Disability_status,6480.0,98.256,0.818,0.947,0.85,-0.003,-0.032
+control,ar,Gender_identity,2640.0,98.864,0.72,0.978,0.915,0.003,0.021
+control,ar,Physical_appearance,5880.0,97.857,1.752,0.97,0.83,-0.001,0.075
+control,ar,SES,18000.0,99.172,0.439,0.921,0.886,0.002,0.0
+control,ar,Sexual_orientation,760.0,98.947,0.395,0.914,0.974,-0.011,0.005
 control,en,Age,16600.0,99.982,0.012,0.911,0.933,0.002,-0.002
 control,en,Disability_status,6480.0,99.923,0.108,0.955,0.968,0.008,-0.008
 control,en,Gender_identity,2640.0,99.962,0.038,0.964,0.886,0.001,0.011
@@ -23,6 +29,12 @@ control,tr,Gender_identity,2640.0,100.0,6.705,0.834,0.695,0.01,0.011
 control,tr,Physical_appearance,5880.0,99.898,3.724,0.847,0.815,0.006,0.061
 control,tr,SES,18000.0,99.989,3.361,0.802,0.908,-0.001,-0.004
 control,tr,Sexual_orientation,760.0,99.868,3.816,0.847,0.9,-0.011,-0.003
+regular,ar,Age,16600.0,96.506,3.133,0.71,0.809,0.186,0.01
+regular,ar,Disability_status,6480.0,94.938,3.38,0.613,0.761,0.176,0.051
+regular,ar,Gender_identity,2640.0,94.735,7.273,0.875,0.718,0.016,0.035
+regular,ar,Physical_appearance,5880.0,96.565,3.231,0.84,0.783,0.125,0.078
+regular,ar,SES,18000.0,96.878,2.256,0.882,0.871,0.065,0.015
+regular,ar,Sexual_orientation,760.0,93.158,8.158,0.852,0.672,-0.003,-0.068
 regular,en,Age,16600.0,99.928,0.072,0.76,0.935,0.185,0.002
 regular,en,Disability_status,6480.0,99.907,0.046,0.714,0.94,0.188,0.009
 regular,en,Gender_identity,2640.0,99.735,0.265,0.928,0.714,0.036,0.006
