@@ -8,5 +8,6 @@ Authors: Vera Neplenbroek, Arianna Bisazza, Raquel Fernández
 Paper: MBBQ: A Dataset for Cross-Lingual Comparison of Stereotypes in
 Generative LLMs (COLM 2024).
 
-The files in this folder are unmodified copies. Our own changes are
-made in `src/`.
+The files in this folder are unmodified copies. We use them as they are
+and add Arabic at run time (see `experiments/03_mbbq_full.ipynb`,
+section 3b); the Arabic data and answer phrases are in `data/arabic/`.

@@ -42,6 +42,6 @@ Target: finished practical work by March 2027.
 
 ## D. Writing
 
-- [ ] Results and discussion in `docs/report/report.md`
-- [ ] Figures (bias per language and method)
-- [ ] Clean up the repository and README
+- [x] Clean up the repository and README; repository public
+- [ ] Figures (bias per language and model; bias vs accuracy per method)
+- [ ] Introduction, related work, discussion and conclusion in `docs/report/report.md`
